@@ -4,7 +4,7 @@ import { apiRequest } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 
 export default function RegisterPage() {
-  const [schoolName, setSchoolName] = useState("");
+  // const [schoolName, setSchoolName] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,7 +20,7 @@ export default function RegisterPage() {
     try {
       const result = await apiRequest<{ token: string; user: Parameters<typeof setSession>[1] }>("/auth/register", {
         method: "POST",
-        body: JSON.stringify({ schoolName, name, email, password })
+        body: JSON.stringify({ name, email, password })
       });
       setSession(result.token, result.user);
       navigate("/", { replace: true });
@@ -43,7 +43,7 @@ export default function RegisterPage() {
           <p className="eyebrow">Get started</p>
           <h2>Create school account</h2>
           {error && <div className="alert error">{error}</div>}
-          <label>School name<input autoComplete="organization" value={schoolName} onChange={(event) => setSchoolName(event.target.value)} required /></label>
+          {/* <label>School name<input autoComplete="organization" value={schoolName} onChange={(event) => setSchoolName(event.target.value)} required /></label> */}
           <label>Administrator name<input autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required /></label>
           <label>Email address<input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
           <label>Password<input type="password" autoComplete="new-password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
