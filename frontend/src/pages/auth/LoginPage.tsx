@@ -6,15 +6,15 @@ import { useAuth } from "../../context/AuthContext";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // const [error, setError] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const { setSession } = useAuth();
   const navigate = useNavigate();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    // setLoading(true);
-    //    setError("");
+    setLoading(true);
+       setError("");
     try {
       const result = await apiRequest<{ token: string; user: Parameters<typeof setSession>[1] }>("/auth/login", {
         method: "POST",
@@ -23,9 +23,9 @@ export default function LoginPage() {
       setSession(result.token, result.user);
       navigate("/", { replace: true });
     } catch (caught) {
-      // setError(caught instanceof Error ? caught.message : "Login failed");
+      setError(caught instanceof Error ? caught.message : "Login failed");
     } finally {
-        // setLoading(false);
+        setLoading(false);
     }
   }
 
@@ -40,7 +40,7 @@ export default function LoginPage() {
         <form onSubmit={submit}>
           <p className="eyebrow">Welcome back</p>
           <h2>Sign in to your account</h2>
-          {/* {error && <div className="alert error">{error}</div>} */}
+          {error && <div className="alert error">{error}</div>}
           <label>Email address<input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
           <label>Password<input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
            <button className="primary-button" disabled={loading}>{loading ? "Signing in..." : "Sign in"}</button>
